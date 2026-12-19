@@ -178,7 +178,7 @@ with st.container():
         if st.session_state.df_raw is not None:
             _d = st.session_state.df_raw
             st.markdown(
-                f"""<div style="background:#2b2a28;border-radius:8px;padding:10px 14px;
+                f"""<div style="background:#2b2a28;color:#f5f5f5;border-radius:8px;padding:10px 14px;
                 box-shadow:0 2px 6px rgba(0,0,0,.08);font-size:0.82rem;line-height:1.8;">
                 <b>Shape:</b> {_d.shape[0]:,} x {_d.shape[1]}<br>
                 <b>Numeric:</b> {len(st.session_state.num_cols)} |
