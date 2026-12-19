@@ -16,6 +16,36 @@
 import streamlit as st
 import pathlib, pandas as pd
 #------------------------------------------------------------------------------
+import numpy as np
+import os
+import io
+
+# A2 — Visualization
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.gridspec as gridspec
+import seaborn as sns
+
+# A3 — Stats & ML
+from scipy import stats
+from scipy.stats import zscore
+from sklearn.preprocessing import StandardScaler
+from sklearn.impute import KNNImputer
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+
+# A4 — Reports
+from reportlab.lib.pagesizes import A4
+from reportlab.lib import colors as rl_colors
+from reportlab.platypus import (
+    SimpleDocTemplate, Table, TableStyle, Paragraph,
+    Spacer, HRFlowable
+)
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import cm
+from docx import Document
+from docx.shared import Pt, RGBColor, Inches
+
 # =============================================================================
 # D — HELPER UTILITIES
 # =============================================================================
@@ -58,6 +88,8 @@ ORANGE = "#e65100"
 GREEN  = "#2e7d32"
 RED    = "#c62828"
 TEAL   = "#00695c"
+#--------------------------------------------
+
 # =============================================================================
 # C — SESSION STATE INITIALISATION  (P3 HR Attrition)
 # =============================================================================
@@ -164,35 +196,7 @@ st.markdown("---")
 #   sidebar >>>> 
 # =============================================================================
 
-import numpy as np
-import os
-import io
 
-# A2 — Visualization
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
-import seaborn as sns
-
-# A3 — Stats & ML
-from scipy import stats
-from scipy.stats import zscore
-from sklearn.preprocessing import StandardScaler
-from sklearn.impute import KNNImputer
-from statsmodels.stats.outliers_influence import variance_inflation_factor
-
-# A4 — Reports
-from reportlab.lib.pagesizes import A4
-from reportlab.lib import colors as rl_colors
-from reportlab.platypus import (
-    SimpleDocTemplate, Table, TableStyle, Paragraph,
-    Spacer, HRFlowable
-)
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.units import cm
-from docx import Document
-from docx.shared import Pt, RGBColor, Inches
 #--------------------------------------------------------------------------
 # ADD LOGO TO DASHBOARD 
 import pathlib
@@ -209,8 +213,6 @@ st.markdown("""
     <p>Exploratory Data Analysis · Attrition Drivers · Salary Patterns · HR Insights</p>
 </div>
 """, unsafe_allow_html=True)
-
-
 
 # =============================================================================
 # G — TABS
